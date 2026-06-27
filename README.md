@@ -1,73 +1,423 @@
-# React + TypeScript + Vite
+# BVRInfra Enterprise UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
 
-Currently, two official plugins are available:
+BVRInfra Enterprise UI is a modern, scalable web application built with React and TypeScript. It provides a comprehensive dashboard for infrastructure management, monitoring, and administration.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Key Features
 
-## React Compiler
+- 📊 **Dashboard**: Real-time metrics and KPIs
+- 🔐 **Authentication**: Secure JWT-based auth
+- 📈 **Analytics**: Advanced reporting and visualization
+- 🎨 **Responsive Design**: Mobile-friendly interface
+- 🚀 **Performance**: Optimized bundle size
+- ♿ **Accessibility**: WCAG 2.1 compliant
+- 🌙 **Dark Mode**: Theme switching
+- 📱 **Progressive**: PWA capabilities
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+| Component | Technology |
+|-----------|------------|
+| Frontend | React 18+ |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| State | Redux Toolkit |
+| API | Axios |
+| Testing | Jest + React Testing Library |
+| Build | Vite |
+| Deployment | Docker, Kubernetes |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js >= 18.0.0
+- npm >= 9.0.0 or yarn >= 3.0.0
+- Git
+- Docker (for containerization)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Quick Start
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/BODAPATI88/bvrinfra-enterprise-ui.git
+cd bvrinfra-enterprise-ui
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Install Dependencies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# Using npm
+npm install
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Or using yarn
+yarn install
 ```
+
+### 3. Environment Setup
+
+```bash
+# Copy environment template
+cp .env.example .env.local
+
+# Edit .env.local with your configuration
+vim .env.local
+```
+
+### 4. Start Development Server
+
+```bash
+# Using npm
+npm run dev
+
+# Or using yarn
+yarn dev
+```
+
+Access at: http://localhost:5173
+
+### 5. Build for Production
+
+```bash
+# Using npm
+npm run build
+
+# Or using yarn
+yarn build
+```
+
+## Project Structure
+
+```
+bvrinfra-enterprise-ui/
+├── README.md
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── .env.example
+├── .gitignore
+│
+├── public/
+│   ├── index.html
+│   ├── favicon.ico
+│   └── icons/
+│
+├── src/
+│   ├── index.tsx
+│   ├── App.tsx
+│   ├── main.css
+│   │
+│   ├── components/
+│   │   ├── Layout/
+│   │   │   ├── Header.tsx
+│   │   │   ├── Sidebar.tsx
+│   │   │   └── Footer.tsx
+│   │   │
+│   │   ├── Dashboard/
+│   │   │   ├── Dashboard.tsx
+│   │   │   ├── MetricsCard.tsx
+│   │   │   └── Charts.tsx
+│   │   │
+│   │   ├── Common/
+│   │   │   ├── Button.tsx
+│   │   │   ├── Modal.tsx
+│   │   │   ├── Loader.tsx
+│   │   │   └── Alert.tsx
+│   │   │
+│   │   └── Forms/
+│   │       ├── LoginForm.tsx
+│   │       └── SettingsForm.tsx
+│   │
+│   ├── pages/
+│   │   ├── Dashboard.tsx
+│   │   ├── Infrastructure.tsx
+│   │   ├── Monitoring.tsx
+│   │   ├── Settings.tsx
+│   │   ├── Login.tsx
+│   │   └── NotFound.tsx
+│   │
+│   ├── services/
+│   │   ├── api.ts
+│   │   ├── auth.ts
+│   │   ├── infrastructure.ts
+│   │   └── monitoring.ts
+│   │
+│   ├── store/
+│   │   ├── index.ts
+│   │   ├── authSlice.ts
+│   │   ├── infrastructureSlice.ts
+│   │   └── uiSlice.ts
+│   │
+│   ├── hooks/
+│   │   ├── useAuth.ts
+│   │   ├── useFetch.ts
+│   │   └── useLocalStorage.ts
+│   │
+│   ├── utils/
+│   │   ├── constants.ts
+│   │   ├── helpers.ts
+│   │   └── validators.ts
+│   │
+│   ├── types/
+│   │   ├── index.ts
+│   │   ├── api.ts
+│   │   └── models.ts
+│   │
+│   └── styles/
+│       ├── globals.css
+│       ├── variables.css
+│       └── themes.css
+│
+├── tests/
+│   ├── components/
+│   ├── pages/
+│   ├── services/
+│   └── __mocks__/
+│
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       ├── build.yml
+│       └── deploy.yml
+│
+└── docker/
+    ├── Dockerfile
+    ├── Dockerfile.prod
+    └── docker-compose.yml
+```
+
+## Development
+
+### Available Scripts
+
+```bash
+# Development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+
+# Run tests
+npm run test
+
+# Run tests with coverage
+npm run test:coverage
+
+# Lint code
+npm run lint
+
+# Format code
+npm run format
+
+# Type checking
+npm run type-check
+```
+
+### Code Style
+
+```bash
+# Format with Prettier
+npm run format
+
+# Lint with ESLint
+npm run lint
+
+# Fix linting issues
+npm run lint:fix
+```
+
+## API Integration
+
+### Configuration
+
+```typescript
+// src/services/api.ts
+import axios from 'axios';
+
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+
+const api = axios.create({
+  baseURL: API_BASE_URL,
+  timeout: 30000,
+});
+
+// Add auth interceptor
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('authToken');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+export default api;
+```
+
+### Usage
+
+```typescript
+// In components
+import { useEffect, useState } from 'react';
+import api from '../services/api';
+
+function Dashboard() {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    api
+      .get('/dashboard/metrics')
+      .then((response) => setData(response.data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div>Error: {error}</div>;
+
+  return <div>{/* Render data */}</div>;
+}
+```
+
+## Testing
+
+### Unit Tests
+
+```bash
+# Run all tests
+npm run test
+
+# Run tests in watch mode
+npm run test:watch
+
+# Run tests with coverage
+npm run test:coverage
+```
+
+### Test Structure
+
+```typescript
+// tests/components/Button.test.tsx
+import { render, screen } from '@testing-library/react';
+import Button from '../../src/components/common/Button';
+
+describe('Button Component', () => {
+  it('should render button with text', () => {
+    render(<Button>Click me</Button>);
+    expect(screen.getByText('Click me')).toBeInTheDocument();
+  });
+
+  it('should call onClick handler', () => {
+    const handleClick = jest.fn();
+    render(<Button onClick={handleClick}>Click</Button>);
+    screen.getByText('Click').click();
+    expect(handleClick).toHaveBeenCalled();
+  });
+});
+```
+
+## Deployment
+
+### Docker Build
+
+```bash
+# Build image
+docker build -f docker/Dockerfile -t bvrinfra-ui:latest .
+
+# Run container
+docker run -p 3000:3000 bvrinfra-ui:latest
+```
+
+### Docker Compose
+
+```bash
+# Start services
+docker-compose -f docker/docker-compose.yml up -d
+
+# Stop services
+docker-compose down
+```
+
+### Kubernetes Deployment
+
+```bash
+# Apply deployment
+kubectl apply -f k8s/deployment.yaml
+
+# Check status
+kubectl get pods
+kubectl logs <pod-name>
+```
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for detailed instructions.
+
+## Performance Optimization
+
+### Bundle Size
+
+```bash
+# Analyze bundle size
+npm run build:analyze
+```
+
+### Code Splitting
+
+```typescript
+// Use React.lazy for route-based code splitting
+import { lazy, Suspense } from 'react';
+
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Settings = lazy(() => import('./pages/Settings'));
+
+function App() {
+  return (
+    <Suspense fallback={<Loader />}>
+      <Dashboard />
+    </Suspense>
+  );
+}
+```
+
+## Troubleshooting
+
+### Port Already in Use
+
+```bash
+# Use different port
+PORT=3001 npm run dev
+```
+
+### Module Not Found
+
+```bash
+# Clear node_modules and reinstall
+rm -rf node_modules package-lock.json
+npm install
+```
+
+### Build Errors
+
+```bash
+# Clear Vite cache
+rm -rf dist .vite
+npm run build
+```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+## License
+
+MIT License - See [LICENSE](LICENSE) for details.
+
+## Support
+
+For issues and questions:
+- Create an issue on GitHub
+- Check documentation in `docs/`
+- Email: support@bvrinfra.in
